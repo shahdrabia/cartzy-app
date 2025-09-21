@@ -1,5 +1,10 @@
 import 'package:cartzy_app/core/dialogs/app_dialogs.dart';
 import 'package:cartzy_app/core/dialogs/app_toasts.dart';
+import 'package:cartzy_app/feature/auth/data/api/auth_api.dart';
+import 'package:cartzy_app/feature/auth/data/repo/data_scource/auth_data_scource_contract.dart';
+import 'package:cartzy_app/feature/auth/data/repo/data_scource/auth_data_source_impl.dart';
+import 'package:cartzy_app/feature/auth/data/repo/repository/auth_repo_contract.dart';
+import 'package:cartzy_app/feature/auth/data/repo/repository/auth_repo_impl.dart';
 import 'package:cartzy_app/feature/auth/presentation/controller/register/register_cubit.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +49,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final registercubit = RegisterCubit();
+    // AuthRemoteDataScourceContract datasource = AuthRemoteDataSourceImpl();
+    // AuthRepositoryContract repo = AuthRepositoryImplement(datasource);
+    final registercubit = RegisterCubit(injectableAuthrepo());
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -153,13 +160,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   minWidth: double.infinity,
                   height: 50,
                   onPressed: () async {
-                    if (formKey.currentState!.validate()) {
-                      await registercubit.register(
-                        nameController.text,
-                        emailController.text,
-                        passwordController.text,
-                      );
-                    }
+                    if (formKey.currentState!.validate()) {}
+
+                    await registercubit.register(
+                      nameController.text,
+                      emailController.text,
+                      passwordController.text,
+                    );
                   },
                   color: const Color(0xff212121),
                   shape: RoundedRectangleBorder(
